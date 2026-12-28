@@ -1,0 +1,2 @@
+import { describe, expect, it } from 'vitest'; import { explodedOffset, nextAssemblyItem } from './workbench';
+describe('workbench assembly', () => { it('finds the next uninstalled item', () => expect(nextAssemblyItem([{id:'frame',label:'Frame',installed:true},{id:'fc',label:'FC',installed:false}])).toBe('fc')); it('spreads layers only in exploded mode', () => { expect(explodedOffset(2,false)).toBe(0); expect(explodedOffset(4,true)).toBeGreaterThan(0); }); });

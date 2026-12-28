@@ -1,0 +1,2 @@
+import { describe, expect, it } from 'vitest'; import { simulatePower } from './power';
+describe('power simulation', () => { it('estimates sag and flight time', () => { const r=simulatePower({cells:6,capacityMah:1300,throttle:.5,internalResistance:.04,wireResistance:.01,becLoadA:1,fault:'none'}); expect(r.voltage).toBeLessThan(25.2); expect(r.flightTimeMin).toBeGreaterThan(0); }); it('marks a short unsafe', () => expect(simulatePower({cells:6,capacityMah:1300,throttle:0,internalResistance:.04,wireResistance:.01,becLoadA:1,fault:'short'}).safe).toBe(false)); });
